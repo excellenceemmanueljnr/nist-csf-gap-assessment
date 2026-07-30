@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical NIST CSF cybersecurity maturity gap assessment.">
+  <title>NIST CSF Gap Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NIST CSF Assessment home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>NIST CSF <b>Assessment</b></span>
+    </a>
+    <div class="top-actions">
+      <span class="save-state" id="save-state">Saved locally</span>
+      <input id="import-input" type="file" accept="application/json" hidden>
+      <button class="button button-ghost desktop-action" id="import-button" type="button">Import</button>
+      <button class="button button-ghost desktop-action" id="export-button" type="button">Export</button>
+      <button class="button button-ghost" id="reset-button" type="button">Reset</button>
+      <button class="button button-dark" id="report-button" type="button">View report</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Cybersecurity maturity review</p>
+        <h1>Find the gaps.<br><span>Build the roadmap.</span></h1>
+        <p class="hero-copy">Evaluate essential practices across five cybersecurity functions and turn evidence into a prioritized action plan.</p>
+      </div>
+      <div class="hero-stats" aria-label="Assessment summary">
+        <div><strong>15</strong><span>control questions</span></div>
+        <div><strong>5</strong><span>CSF functions</span></div>
+        <div><strong>15 min</strong><span>estimated time</span></div>
+      </div>
+    </section>
+
+    <section class="engagement-card" aria-labelledby="engagement-title">
+      <div>
+        <p class="section-kicker">Assessment context</p>
+        <h2 id="engagement-title">Engagement details</h2>
+        <p>These details appear on the report and remain in this browser unless exported.</p>
+      </div>
+      <div class="engagement-fields">
+        <label>Organization<input id="organization" autocomplete="organization" placeholder="Example Corporation"></label>
+        <label>Assessor<input id="assessor" autocomplete="name" placeholder="Name or team"></label>
+        <label>Assessment date<input id="assessment-date" type="date"></label>
+        <label>Scope<input id="scope" placeholder="Enterprise, business unit, or environment"></label>
+      </div>
+    </section>
+
+    <section class="workspace" id="assessment-view">
+      <aside class="sidebar">
+        <div class="progress-block">
+          <div class="progress-heading"><span>Assessment progress</span><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+          <p id="progress-copy">0 of 15 questions answered</p>
+        </div>
+        <nav id="function-nav" aria-label="Assessment functions"></nav>
+        <div class="method-note">
+          <span class="note-icon">i</span>
+          <p><strong>Evidence matters</strong>Choose the level you can support with current, reviewable evidence.</p>
+        </div>
+      </aside>
+
+      <div class="question-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker" id="function-number">Function 01</p>
+            <h2 id="function-title">Identify</h2>
+            <p id="function-purpose"></p>
+          </div>
+          <div class="function-score"><span>Function score</span><strong id="live-score">—</strong></div>
+        </div>
+        <div id="question-list"></div>
+        <div class="panel-footer">
+          <button class="button button-ghost" id="previous-button" type="button">← Previous</button>
+          <span id="step-copy">Function 1 of 5</span>
+          <button class="button button-accent" id="next-button" type="button">Next function →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-view" id="report-view" hidden>
+      <div class="report-toolbar">
+        <button class="button button-ghost" id="back-button" type="button">← Back to assessment</button>
+        <button class="button button-dark" id="print-button" type="button">Print / Save PDF</button>
+      </div>
+      <article class="report" id="report">
+        <header class="report-header">
+          <div>
+            <p class="eyebrow">Assessment report</p>
+            <h2>Cybersecurity<br>Maturity Review</h2>
+            <p id="report-identity"></p>
+          </div>
+          <div class="report-brand">NIST CSF<br><b>Assessment</b></div>
+        </header>
+        <section class="score-hero">
+          <div class="score-ring" id="score-ring"><strong id="overall-score">0%</strong><span id="maturity-label">Initial</span></div>
+          <div>
+            <p class="section-kicker">Overall posture</p>
+            <h3 id="posture-heading">Foundational controls need attention.</h3>
+            <p id="posture-copy"></p>
+            <div class="completion-warning" id="completion-warning"></div>
+          </div>
+        </section>
+        <section class="report-section report-context">
+          <div><span>Organization</span><strong id="report-organization">Not specified</strong></div>
+          <div><span>Assessment date</span><strong id="report-assessment-date">Not specified</strong></div>
+          <div><span>Assessor</span><strong id="report-assessor">Not specified</strong></div>
+          <div><span>Scope</span><strong id="report-scope">Not specified</strong></div>
+        </section>
+        <section class="report-section">
+          <div class="report-section-heading"><div><p class="section-kicker">Performance</p><h3>Score by function</h3></div></div>
+          <div class="function-results" id="function-results"></div>
+        </section>
+        <section class="report-section">
+          <div class="report-section-heading">
+            <div><p class="section-kicker">Priority findings</p><h3>Major gaps</h3></div>
+            <span id="gap-count"></span>
+          </div>
+          <div class="gap-list" id="gap-list"></div>
+        </section>
+        <section class="report-section">
+          <div class="report-section-heading"><div><p class="section-kicker">Action plan</p><h3>Recommendations</h3></div></div>
+          <div class="recommendation-list" id="recommendation-list"></div>
+        </section>
+        <section class="report-section">
+          <div class="report-section-heading"><div><p class="section-kicker">Remediation roadmap</p><h3>Risk-based delivery plan</h3></div></div>
+          <div class="roadmap" id="roadmap"></div>
+        </section>
+        <section class="report-section methodology">
+          <div><p class="section-kicker">Methodology</p><h3>How the score is calculated</h3></div>
+          <p>Each control is rated from 0 (not implemented) to 4 (measured). Control weights produce function scores, and function weights produce the overall maturity score. Unanswered controls are scored as zero. Major gaps are controls below the defined target level of 3.</p>
+        </section>
+        <footer class="report-footer">
+          <p>This assessment is a management tool, not a certification. Findings should be validated through evidence review and risk-based professional judgment.</p>
+          <span>NIST CSF Gap Assessment · Sprint release</span>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog">
+    <form method="dialog">
+      <h2>Reset assessment?</h2>
+      <p>This removes all locally saved responses. This action cannot be undone.</p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" value="cancel">Cancel</button>
+        <button class="button button-danger" value="confirm">Reset responses</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>This assessment requires JavaScript to calculate scores and generate the report.</noscript>
+</body>
+</html>

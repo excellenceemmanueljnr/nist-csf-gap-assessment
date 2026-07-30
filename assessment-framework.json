@@ -1,0 +1,181 @@
+{
+  "title": "NIST CSF Gap Assessment",
+  "version": "1.0.0",
+  "scopeNote": "A practical maturity assessment aligned to the five NIST CSF functions requested for this project. It is not a certification or a substitute for a formal audit.",
+  "responseScale": [
+    { "value": 0, "label": "Not implemented", "definition": "No evidence of the practice." },
+    { "value": 1, "label": "Ad hoc", "definition": "Performed inconsistently and dependent on individuals." },
+    { "value": 2, "label": "Developing", "definition": "Partially documented or implemented, with material gaps." },
+    { "value": 3, "label": "Defined", "definition": "Documented, implemented, and assigned to an owner." },
+    { "value": 4, "label": "Measured", "definition": "Consistently performed, tested, measured, and improved." }
+  ],
+  "maturityBands": [
+    { "min": 0, "max": 24, "label": "Initial", "description": "Controls are largely absent or informal." },
+    { "min": 25, "max": 49, "label": "Developing", "description": "Foundational practices exist but are inconsistent." },
+    { "min": 50, "max": 74, "label": "Defined", "description": "Core controls are documented and broadly implemented." },
+    { "min": 75, "max": 89, "label": "Managed", "description": "Controls are measured, tested, and actively governed." },
+    { "min": 90, "max": 100, "label": "Optimized", "description": "Cybersecurity practices are adaptive and continually improved." }
+  ],
+  "functions": [
+    {
+      "id": "identify",
+      "name": "Identify",
+      "weight": 20,
+      "purpose": "Understand assets, business context, and cybersecurity risk.",
+      "questions": [
+        {
+          "id": "ID.AM-01",
+          "domain": "Asset Management",
+          "weight": 7,
+          "question": "Do you maintain an accurate, owner-assigned inventory of hardware assets?",
+          "evidence": "CMDB, discovery scan, asset register, ownership records",
+          "recommendation": "Establish a centralized hardware inventory, assign owners, and reconcile it with automated discovery at least quarterly."
+        },
+        {
+          "id": "ID.AM-02",
+          "domain": "Asset Management",
+          "weight": 6,
+          "question": "Do you maintain an inventory of software, cloud services, and critical data assets?",
+          "evidence": "Software inventory, SaaS register, data catalog, cloud inventory",
+          "recommendation": "Create and routinely reconcile software, cloud-service, and data inventories, including business criticality."
+        },
+        {
+          "id": "ID.RM-01",
+          "domain": "Risk Management",
+          "weight": 7,
+          "question": "Are cybersecurity risks assessed, documented, owned, and reviewed on a defined schedule?",
+          "evidence": "Risk register, assessment methodology, treatment plans, review minutes",
+          "recommendation": "Adopt a repeatable risk-assessment method and maintain an owner-assigned risk register with tracked treatment dates."
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "name": "Protect",
+      "weight": 30,
+      "purpose": "Apply safeguards that reduce the likelihood and impact of cybersecurity events.",
+      "questions": [
+        {
+          "id": "PR.AC-01",
+          "domain": "Access Control",
+          "weight": 7,
+          "question": "Is multi-factor authentication enforced for privileged, remote, and cloud access?",
+          "evidence": "Identity-provider policy, MFA coverage report, exception register",
+          "recommendation": "Enforce phishing-resistant MFA for privileged, remote, and cloud access; document and time-limit exceptions."
+        },
+        {
+          "id": "PR.AC-02",
+          "domain": "Access Control",
+          "weight": 6,
+          "question": "Are access rights approved, least-privileged, and periodically recertified?",
+          "evidence": "Access reviews, role matrix, joiner-mover-leaver records",
+          "recommendation": "Implement role-based least privilege and quarterly access recertification for critical systems."
+        },
+        {
+          "id": "PR.AT-01",
+          "domain": "Awareness",
+          "weight": 5,
+          "question": "Do personnel complete role-appropriate security awareness training and phishing exercises?",
+          "evidence": "Training records, completion metrics, phishing simulation results",
+          "recommendation": "Deliver onboarding and annual role-based training, supported by periodic phishing simulations and targeted retraining."
+        },
+        {
+          "id": "PR.DS-01",
+          "domain": "Data Security",
+          "weight": 6,
+          "question": "Is sensitive data classified and protected in transit and at rest?",
+          "evidence": "Classification standard, encryption settings, key-management records",
+          "recommendation": "Define a data-classification scheme and enforce encryption and key-management standards based on sensitivity."
+        },
+        {
+          "id": "PR.DS-02",
+          "domain": "Data Security",
+          "weight": 6,
+          "question": "Are vulnerabilities and security patches prioritized and remediated within risk-based timeframes?",
+          "evidence": "Scan reports, patch dashboards, remediation SLAs, exception register",
+          "recommendation": "Set risk-based remediation SLAs, scan continuously, and formally track overdue vulnerabilities and exceptions."
+        }
+      ]
+    },
+    {
+      "id": "detect",
+      "name": "Detect",
+      "weight": 20,
+      "purpose": "Discover anomalous activity and cybersecurity events promptly.",
+      "questions": [
+        {
+          "id": "DE.CM-01",
+          "domain": "Monitoring",
+          "weight": 7,
+          "question": "Are logs from critical systems centralized, protected, retained, and actively monitored?",
+          "evidence": "SIEM coverage, log-source inventory, retention policy, alert records",
+          "recommendation": "Centralize security logs, define retention requirements, and monitor coverage for all critical assets."
+        },
+        {
+          "id": "DE.CM-02",
+          "domain": "Monitoring",
+          "weight": 6,
+          "question": "Are endpoints, networks, cloud services, and privileged activities monitored for threats?",
+          "evidence": "EDR/NDR/cloud monitoring coverage, use cases, health dashboards",
+          "recommendation": "Expand threat monitoring across endpoints, networks, cloud services, and privileged identity activity."
+        },
+        {
+          "id": "DE.DP-01",
+          "domain": "Detection Processes",
+          "weight": 7,
+          "question": "Are detection rules documented, tested, tuned, and linked to escalation procedures?",
+          "evidence": "Detection catalog, test results, tuning records, escalation matrix",
+          "recommendation": "Maintain a detection-use-case catalog and test and tune high-risk detections against documented escalation paths."
+        }
+      ]
+    },
+    {
+      "id": "respond",
+      "name": "Respond",
+      "weight": 15,
+      "purpose": "Contain and manage the impact of detected cybersecurity incidents.",
+      "questions": [
+        {
+          "id": "RS.RP-01",
+          "domain": "Incident Response",
+          "weight": 8,
+          "question": "Is there an approved incident response plan with defined roles, severity levels, and communication paths?",
+          "evidence": "Incident response plan, RACI, contact tree, communications templates",
+          "recommendation": "Approve an incident response plan covering roles, severity, legal and regulatory escalation, and stakeholder communications."
+        },
+        {
+          "id": "RS.RP-02",
+          "domain": "Incident Response",
+          "weight": 7,
+          "question": "Are incident playbooks exercised and lessons learned tracked to completion?",
+          "evidence": "Playbooks, exercise reports, after-action reviews, action tracker",
+          "recommendation": "Run at least annual tabletop exercises and track after-action improvements to accountable owners and due dates."
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "name": "Recover",
+      "weight": 15,
+      "purpose": "Restore capabilities and reduce disruption after cybersecurity incidents.",
+      "questions": [
+        {
+          "id": "RC.RP-01",
+          "domain": "Recovery Planning",
+          "weight": 8,
+          "question": "Are recovery plans documented with business-approved recovery objectives for critical services?",
+          "evidence": "Recovery plans, BIA, RTO/RPO approvals, dependency maps",
+          "recommendation": "Document service recovery plans based on a business impact analysis and approved RTOs and RPOs."
+        },
+        {
+          "id": "RC.RP-02",
+          "domain": "Recovery Planning",
+          "weight": 7,
+          "question": "Are backups protected from tampering and restoration procedures tested regularly?",
+          "evidence": "Backup architecture, immutability settings, restore test reports",
+          "recommendation": "Maintain isolated or immutable backups and conduct evidence-backed restoration tests for critical services at least annually."
+        }
+      ]
+    }
+  ]
+}
